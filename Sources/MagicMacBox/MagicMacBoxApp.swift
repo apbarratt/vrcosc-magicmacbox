@@ -17,13 +17,6 @@ struct MagicMacBoxApp: App {
                 .disabled(true)
             }
 
-            CommandGroup(after: .newItem) {
-                Button("New Chat Message") {
-                    // Chat composition is implemented in the MVP workflow.
-                }
-                .keyboardShortcut("n", modifiers: .command)
-                .disabled(true)
-            }
         }
 
         Settings {
