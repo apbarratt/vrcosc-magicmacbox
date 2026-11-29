@@ -18,6 +18,7 @@ With Xcode selected as the active developer directory, run:
 
 ```sh
 swift build
+swift test
 xcodebuild -project MagicMacBox.xcodeproj -scheme MagicMacBox -configuration Debug build
 ```
 
