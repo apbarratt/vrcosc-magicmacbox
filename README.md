@@ -10,7 +10,7 @@ The project targets Apple silicon Macs running macOS 14 or later. It is intentio
 2. Open `MagicMacBox.xcodeproj` in Xcode.
 3. Select the **MagicMacBox** scheme and **My Mac** destination, then press Run.
 
-The initial shell opens a normal macOS window and provides the standard application menus and a Settings window. OSC configuration and message sending are subsequent MVP tasks.
+The app opens a normal macOS window and provides standard application menus. Open **MagicMacBox → Settings** to save the IPv4 address and OSC port of the device running VRChat. Message composition and sending from the app are subsequent MVP tasks.
 
 ### Command-line verification
 

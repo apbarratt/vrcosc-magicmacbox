@@ -19,9 +19,9 @@ struct ContentView: View {
                 Image(systemName: "circle.dashed")
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Not configured")
+                    Text("OSC destination")
                         .fontWeight(.medium)
-                    Text("OSC destination setup and chat composition are the next MVP steps.")
+                    Text("Choose Settings from the MagicMacBox menu to configure your VRChat device.")
                         .foregroundStyle(.secondary)
                 }
             }
