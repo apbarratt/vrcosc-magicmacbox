@@ -10,7 +10,7 @@ let package = Package(
         .executable(name: "MagicMacBox", targets: ["MagicMacBox"])
     ],
     targets: [
-        .executableTarget(name: "MagicMacBox"),
+        .executableTarget(name: "MagicMacBox", exclude: ["Assets.xcassets"]),
         .testTarget(name: "MagicMacBoxTests", dependencies: ["MagicMacBox"])
     ]
 )

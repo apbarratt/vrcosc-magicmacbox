@@ -1,5 +1,9 @@
 # MagicMacBox
 
+<p align="center">
+  <img src="Sources/MagicMacBox/Assets.xcassets/AppIcon.appiconset/icon-256.png" alt="MagicMacBox app icon: a magic wand and purple chat bubble in front of a Mac" width="256">
+</p>
+
 MagicMacBox is a native macOS companion for sending messages to a VRChat chatbox running on another device on your local network.
 
 ## Development setup
