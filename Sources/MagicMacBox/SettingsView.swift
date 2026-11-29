@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @AppStorage(ClockLine.keepaliveKey) private var keepaliveSeconds = ClockLine.minimumKeepalive
     @State private var address = ""
     @State private var port = "9000"
     @State private var feedback: String?
@@ -19,6 +20,13 @@ struct SettingsView: View {
                 Button("Save Destination") { save() }
             }
 
+            Section("Clock") {
+                Stepper("Resend unchanged clock every \(ClockLine.keepaliveInterval(keepaliveSeconds)) seconds",
+                        value: $keepaliveSeconds, in: ClockLine.minimumKeepalive...ClockLine.maximumKeepalive, step: 5)
+                Text("The clock is also sent when its displayed time changes. Shorter intervals can help keep the chatbox visible.")
+                    .foregroundStyle(.secondary)
+            }
+
             Section("About") {
                 LabeledContent("Version", value: "Development build")
             }
@@ -27,6 +35,7 @@ struct SettingsView: View {
         .padding()
         .frame(width: 480)
         .onAppear {
+            keepaliveSeconds = ClockLine.keepaliveInterval(keepaliveSeconds)
             if let destination = DestinationStore().load() {
                 address = destination.address
                 port = String(destination.port)

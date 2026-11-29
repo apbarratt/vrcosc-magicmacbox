@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct MagicMacBoxApp: App {
     var body: some Scene {
-        WindowGroup {
+        Window("MagicMacBox", id: "main") {
             ContentView()
                 .frame(minWidth: 640, minHeight: 420)
         }
