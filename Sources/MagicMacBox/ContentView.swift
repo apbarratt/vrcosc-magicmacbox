@@ -4,6 +4,8 @@ struct ContentView: View {
     @State private var message = ""
     @State private var status: String?
     @State private var isError = false
+    @State private var savedStatuses: [String] = []
+    @State private var selectedStatus = -1
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -18,6 +20,38 @@ struct ContentView: View {
             }
 
             Divider()
+
+            HStack {
+                Picker("Saved status", selection: $selectedStatus) {
+                    Text("Choose a status").tag(-1)
+                    ForEach(savedStatuses.indices, id: \.self) { index in
+                        Text(savedStatuses[index]).lineLimit(1).tag(index)
+                    }
+                }
+                .onChange(of: selectedStatus) { _, index in
+                    if savedStatuses.indices.contains(index) { message = savedStatuses[index] }
+                }
+                Button("Save New") {
+                    savedStatuses.append(message)
+                    StatusStore().save(savedStatuses)
+                    selectedStatus = savedStatuses.count - 1
+                }
+                .disabled(!ChatMessage.canSend(message))
+                Button("Update") {
+                    guard savedStatuses.indices.contains(selectedStatus) else { return }
+                    savedStatuses[selectedStatus] = message
+                    StatusStore().save(savedStatuses)
+                }
+                .disabled(!savedStatuses.indices.contains(selectedStatus) || !ChatMessage.canSend(message))
+                Button("Delete") {
+                    guard savedStatuses.indices.contains(selectedStatus) else { return }
+                    let index = selectedStatus
+                    selectedStatus = -1
+                    savedStatuses.remove(at: index)
+                    StatusStore().save(savedStatuses)
+                }
+                .disabled(!savedStatuses.indices.contains(selectedStatus))
+            }
 
             Text("Chat message")
                 .font(.headline)
@@ -54,6 +88,7 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(32)
+        .onAppear { savedStatuses = StatusStore().load() }
     }
 
     private func send(clear: Bool) {

@@ -19,6 +19,8 @@ The project targets Apple silicon Macs running macOS 14 or later. It is intentio
 
 The counter uses UTF-16 code units, up to 144; some emoji count as two or more units. A local UDP send does not confirm that VRChat received it. If no message appears, check the device address, incoming port, OSC setting, local network and any firewall. VRChat's OSC Debug view can help determine whether messages are arriving. See the [VRChat OSC guide](https://docs.vrchat.com/docs/osc-overview).
 
+To reuse a message, enter it and choose **Save New**. Select a saved status to load it into the editor; edit and choose **Update** to replace that saved status, or **Delete** to remove it. Selecting a status does not send it: use **Send** when ready.
+
 ### Command-line verification
 
 With Xcode selected as the active developer directory, run:
