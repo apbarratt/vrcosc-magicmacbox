@@ -23,6 +23,8 @@ To reuse a message, enter it and choose **Save New**. Select a saved status to l
 
 Enable **Show local time in VRChat** to put the Mac's local time and time-zone abbreviation on the first line. While enabled, the app checks the clock twice a second and silently sends an update when the displayed output changes, or when the keepalive interval has elapsed. The interval defaults to 20 seconds and can be adjusted from 20 to 300 seconds in Settings. Draft edits are not sent until you press **Send**. The counter includes the clock and its newline, leaving less space for your message. Turning the clock off removes the clock line; **Clear VRChat Chatbox** also stops clock updates. The clock starts off when the app is reopened. A viewer's VRChat chatbox display duration can still cause the message to disappear between updates.
 
+Under **Settings → Clock**, edit the prefix (or leave it blank), choose 24-hour or 12-hour time, and select **and also 12 hour** to show both formats. Choose **Save Clock Format** to apply your changes. The time-zone abbreviation remains at the end.
+
 ### Command-line verification
 
 With Xcode selected as the active developer directory, run:

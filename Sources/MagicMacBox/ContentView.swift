@@ -13,9 +13,15 @@ struct ContentView: View {
     @State private var lastSentOutput: String?
     @State private var lastSendUptime: TimeInterval?
     @AppStorage(ClockLine.keepaliveKey) private var keepaliveSeconds = ClockLine.minimumKeepalive
+    @AppStorage(ClockFormat.prefixKey) private var clockPrefix = ClockFormat.defaultPrefix
+    @AppStorage(ClockFormat.use24HourKey) private var clockUse24Hour = true
+    @AppStorage(ClockFormat.also12HourKey) private var clockAlso12Hour = false
     private let clockTimer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
-    private var preview: String { ClockLine.compose(message: message, showClock: clockEnabled, at: now) }
+    private var clockFormat: ClockFormat {
+        ClockFormat(prefix: clockPrefix, use24Hour: clockUse24Hour, also12Hour: clockAlso12Hour)
+    }
+    private var preview: String { ClockLine.compose(message: message, showClock: clockEnabled, at: now, format: clockFormat) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -35,7 +41,7 @@ struct ContentView: View {
                 get: { clockEnabled }, set: { setClock($0) }
             ))
             if clockEnabled {
-                Text("\(ClockLine.text(at: now)) · keepalive every \(ClockLine.keepaliveInterval(keepaliveSeconds)) seconds")
+                Text("\(ClockLine.text(at: now, format: clockFormat)) · keepalive every \(ClockLine.keepaliveInterval(keepaliveSeconds)) seconds")
                     .font(.footnote).foregroundStyle(.secondary)
             }
 
@@ -118,7 +124,7 @@ struct ContentView: View {
         if clear { clockEnabled = false }
         let date = Date()
         now = date
-        let output = clear ? "" : ClockLine.compose(message: message, showClock: clockEnabled, at: date)
+        let output = clear ? "" : ClockLine.compose(message: message, showClock: clockEnabled, at: date, format: clockFormat)
         guard clear || ChatMessage.canSend(output) else {
             isError = true
             status = "The combined message is empty or too long."
@@ -135,7 +141,7 @@ struct ContentView: View {
         if !enabled { clockEnabled = false }
         let date = Date()
         now = date
-        let output = ClockLine.compose(message: lastSentMessage, showClock: enabled, at: date)
+        let output = ClockLine.compose(message: lastSentMessage, showClock: enabled, at: date, format: clockFormat)
         guard output.isEmpty || ChatMessage.canSend(output) else {
             isError = true
             status = "The last sent message is too long to add the clock. Send a shorter message first."
@@ -147,7 +153,7 @@ struct ContentView: View {
     }
 
     private func refreshClock(at date: Date) {
-        let output = ClockLine.compose(message: lastSentMessage, showClock: true, at: date)
+        let output = ClockLine.compose(message: lastSentMessage, showClock: true, at: date, format: clockFormat)
         guard ChatMessage.canSend(output) else {
             clockEnabled = false
             isError = true
