@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage(ClockLine.keepaliveKey) private var keepaliveSeconds = ClockLine.minimumKeepalive
+    @AppStorage(StatusRotation.intervalKey) private var rotationSeconds = StatusRotation.defaultInterval
     @AppStorage(ClockFormat.prefixKey) private var clockPrefix = ClockFormat.defaultPrefix
     @AppStorage(ClockFormat.use24HourKey) private var use24Hour = true
     @AppStorage(ClockFormat.also12HourKey) private var also12Hour = false
@@ -41,6 +42,11 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Saved messages") {
+                Stepper("Change message every \(StatusRotation.interval(rotationSeconds)) seconds",
+                        value: $rotationSeconds, in: StatusRotation.intervalRange)
+            }
+
             Section("About") {
                 LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Development build")
             }
@@ -53,6 +59,7 @@ struct SettingsView: View {
             draft24Hour = use24Hour
             draftAlso12Hour = also12Hour
             keepaliveSeconds = ClockLine.keepaliveInterval(keepaliveSeconds)
+            rotationSeconds = StatusRotation.interval(rotationSeconds)
             if let destination = DestinationStore().load() {
                 address = destination.address
                 port = String(destination.port)

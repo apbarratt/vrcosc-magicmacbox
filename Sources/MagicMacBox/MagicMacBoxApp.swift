@@ -15,9 +15,9 @@ struct MagicMacBoxApp: App {
     var body: some Scene {
         Window("MagicMacBox", id: "main") {
             ContentView()
-                .frame(minWidth: 640, minHeight: 420)
+                .frame(minWidth: 840, minHeight: 600)
         }
-        .defaultSize(width: 760, height: 520)
+        .defaultSize(width: 1050, height: 700)
         .commands {
             CommandGroup(after: .appInfo) {
                 Divider()
