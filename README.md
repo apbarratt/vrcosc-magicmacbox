@@ -37,6 +37,8 @@ Choose **Send now** next to a saved message to send it immediately, whether or n
 
 The chatbox preview shows the last message sent from this Mac, including clock and rotating-message updates. Drafts do not appear until sent. Clearing the message leaves the clock in the bubble if enabled; otherwise, it hides the bubble. Its appearance is approximate: UDP does not confirm delivery, and VRChat may wrap or hide the message differently.
 
+Closing the main window leaves MagicMacBox running, so the clock and message rotation continue. Click its Dock icon to reopen the window. Choose **MagicMacBox → Quit MagicMacBox** (or press ⌘Q) to stop the app and its updates.
+
 Enable **Show local time in VRChat** to put the Mac's local time and time-zone abbreviation on the first line. While enabled, the app checks the clock twice a second and silently sends an update when the displayed output changes, or when the keepalive interval has elapsed. The interval defaults to 20 seconds and can be adjusted from 20 to 300 seconds in Settings. Draft edits are not sent until you press **Send**. The counter includes the clock and its newline, leaving less space for your message. Turning the clock off removes the clock line; clearing a message leaves clock updates running. The clock starts off when the app is reopened. A viewer's VRChat chatbox display duration can still cause the message to disappear between updates.
 
 Under **Settings → Clock**, edit the prefix (or leave it blank), choose 24-hour or 12-hour time, and select **and also 12 hour** to show both formats. Choose **Save Clock Format** to apply your changes. The time-zone abbreviation remains at the end.
