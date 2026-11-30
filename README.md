@@ -8,13 +8,13 @@ MagicMacBox is a native macOS companion for sending messages to a VRChat chatbox
 
 ## Install a release
 
-Download the Apple-silicon ZIP from the project's GitHub Releases page, open it, and drag **MagicMacBox.app** into Applications. Releases currently require macOS 14 or later on an Apple-silicon Mac.
+Download the universal ZIP from the project's GitHub Releases page, open it, and drag **MagicMacBox.app** into Applications. It requires macOS 14 or later and supports Apple-silicon and Intel Macs. The Intel build has not yet been tested on an Intel Mac.
 
 The current prerelease is not Developer ID signed or notarised, so macOS will warn when you first open it. If you trust the download, see Apple's [instructions for opening an app from an unidentified developer](https://support.apple.com/en-us/102445). Only download releases from the official project repository.
 
 ## Development setup
 
-The project targets Apple silicon Macs running macOS 14 or later. It is intentionally dependency-free.
+The project targets Apple-silicon and Intel Macs running macOS 14 or later. It is intentionally dependency-free.
 
 1. Install the current stable version of Xcode from the Mac App Store.
 2. Open `MagicMacBox.xcodeproj` in Xcode.
